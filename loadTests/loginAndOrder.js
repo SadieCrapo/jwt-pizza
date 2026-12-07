@@ -29,8 +29,8 @@ export function scenario_1() {
 
   const vars = {}
 
-  group('Login and order - https://pizza.plantrapp.click/', function () {
-    // Homepage
+  group('page_1 - https://pizza.plantrapp.click/', function () {
+    // Navigate to App
     response = http.get('https://pizza.plantrapp.click/', {
       headers: {
         accept:
@@ -38,12 +38,12 @@ export function scenario_1() {
         'accept-encoding': 'gzip, deflate, br, zstd',
         'accept-language': 'en-US,en;q=0.9',
         'cache-control': 'max-age=0',
-        'if-modified-since': 'Tue, 17 Mar 2026 04:38:05 GMT',
-        'if-none-match': '"024828666861c0e7dfec55e7a1435042"',
+        'if-modified-since': 'Fri, 30 Oct 2026 23:02:37 GMT',
+        'if-none-match': '"d25bc2e7b6fb9164595acdb8d2ea90f6"',
         priority: 'u=0, i',
-        'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+        'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
         'sec-ch-ua-mobile': '?0',
-        'sec-ch-ua-platform': '"Linux"',
+        'sec-ch-ua-platform': '"macOS"',
         'sec-fetch-dest': 'document',
         'sec-fetch-mode': 'navigate',
         'sec-fetch-site': 'same-origin',
@@ -51,7 +51,7 @@ export function scenario_1() {
         'upgrade-insecure-requests': '1',
       },
     })
-    sleep(13.8)
+    sleep(14.4)
 
     // Login
     response = http.put(
@@ -65,39 +65,25 @@ export function scenario_1() {
           'content-type': 'application/json',
           origin: 'https://pizza.plantrapp.click',
           priority: 'u=1, i',
-          'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+          'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
           'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Linux"',
+          'sec-ch-ua-platform': '"macOS"',
           'sec-fetch-dest': 'empty',
           'sec-fetch-mode': 'cors',
           'sec-fetch-site': 'same-site',
         },
       }
     )
-    if (!check(response, { 'status equals 200': response => response.status.toString() === '200' })) {
+    if (!check(response, { 'status equals 200': (response) => response.status.toString() === '200' })) {
       console.log(response.body);
       fail('Login was *not* 200');
     }
 
     vars['token1'] = jsonpath.query(response.json(), '$.token')[0]
 
-    response = http.options('https://pizza-service.plantrapp.click/api/auth', null, {
-      headers: {
-        accept: '*/*',
-        'accept-encoding': 'gzip, deflate, br, zstd',
-        'accept-language': 'en-US,en;q=0.9',
-        'access-control-request-headers': 'content-type',
-        'access-control-request-method': 'PUT',
-        origin: 'https://pizza.plantrapp.click',
-        priority: 'u=1, i',
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'same-site',
-      },
-    })
-    sleep(11)
+    sleep(28.3)
 
-    // Get menu
+    // Menu
     response = http.get('https://pizza-service.plantrapp.click/api/order/menu', {
       headers: {
         accept: '*/*',
@@ -107,31 +93,16 @@ export function scenario_1() {
         'content-type': 'application/json',
         origin: 'https://pizza.plantrapp.click',
         priority: 'u=1, i',
-        'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+        'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
         'sec-ch-ua-mobile': '?0',
-        'sec-ch-ua-platform': '"Linux"',
+        'sec-ch-ua-platform': '"macOS"',
         'sec-fetch-dest': 'empty',
         'sec-fetch-mode': 'cors',
         'sec-fetch-site': 'same-site',
       },
     })
 
-    response = http.options('https://pizza-service.plantrapp.click/api/order/menu', null, {
-      headers: {
-        accept: '*/*',
-        'accept-encoding': 'gzip, deflate, br, zstd',
-        'accept-language': 'en-US,en;q=0.9',
-        'access-control-request-headers': 'authorization,content-type',
-        'access-control-request-method': 'GET',
-        origin: 'https://pizza.plantrapp.click',
-        priority: 'u=1, i',
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'same-site',
-      },
-    })
-
-    // Get franchise
+    // Stores
     response = http.get(
       'https://pizza-service.plantrapp.click/api/franchise?page=0&limit=20&name=*',
       {
@@ -143,37 +114,18 @@ export function scenario_1() {
           'content-type': 'application/json',
           origin: 'https://pizza.plantrapp.click',
           priority: 'u=1, i',
-          'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+          'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
           'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Linux"',
+          'sec-ch-ua-platform': '"macOS"',
           'sec-fetch-dest': 'empty',
           'sec-fetch-mode': 'cors',
           'sec-fetch-site': 'same-site',
         },
       }
     )
+    sleep(7.9)
 
-    response = http.options(
-      'https://pizza-service.plantrapp.click/api/franchise?page=0&limit=20&name=*',
-      null,
-      {
-        headers: {
-          accept: '*/*',
-          'accept-encoding': 'gzip, deflate, br, zstd',
-          'accept-language': 'en-US,en;q=0.9',
-          'access-control-request-headers': 'authorization,content-type',
-          'access-control-request-method': 'GET',
-          origin: 'https://pizza.plantrapp.click',
-          priority: 'u=1, i',
-          'sec-fetch-dest': 'empty',
-          'sec-fetch-mode': 'cors',
-          'sec-fetch-site': 'same-site',
-        },
-      }
-    )
-    sleep(9.3)
-
-    // Get user
+    // User
     response = http.get('https://pizza-service.plantrapp.click/api/user/me', {
       headers: {
         accept: '*/*',
@@ -183,32 +135,17 @@ export function scenario_1() {
         'content-type': 'application/json',
         origin: 'https://pizza.plantrapp.click',
         priority: 'u=1, i',
-        'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+        'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
         'sec-ch-ua-mobile': '?0',
-        'sec-ch-ua-platform': '"Linux"',
+        'sec-ch-ua-platform': '"macOS"',
         'sec-fetch-dest': 'empty',
         'sec-fetch-mode': 'cors',
         'sec-fetch-site': 'same-site',
       },
     })
+    sleep(1.6)
 
-    response = http.options('https://pizza-service.plantrapp.click/api/user/me', null, {
-      headers: {
-        accept: '*/*',
-        'accept-encoding': 'gzip, deflate, br, zstd',
-        'accept-language': 'en-US,en;q=0.9',
-        'access-control-request-headers': 'authorization,content-type',
-        'access-control-request-method': 'GET',
-        origin: 'https://pizza.plantrapp.click',
-        priority: 'u=1, i',
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'same-site',
-      },
-    })
-    sleep(2.2)
-
-    // Purchase pizza
+    // Create Order
     response = http.post(
       'https://pizza-service.plantrapp.click/api/order',
       '{"items":[{"menuId":2,"description":"Pepperoni","price":0.0042}],"storeId":"1","franchiseId":1}',
@@ -221,37 +158,25 @@ export function scenario_1() {
           'content-type': 'application/json',
           origin: 'https://pizza.plantrapp.click',
           priority: 'u=1, i',
-          'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+          'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
           'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Linux"',
+          'sec-ch-ua-platform': '"macOS"',
           'sec-fetch-dest': 'empty',
           'sec-fetch-mode': 'cors',
           'sec-fetch-site': 'same-site',
         },
       }
     )
-    vars['pizzajwt'] = jsonpath.query(response.json(), '$.jwt')[0]
+    check(response, { 'status equals 200': response => response.status.toString() === '200' })
 
-    response = http.options('https://pizza-service.plantrapp.click/api/order', null, {
-      headers: {
-        accept: '*/*',
-        'accept-encoding': 'gzip, deflate, br, zstd',
-        'accept-language': 'en-US,en;q=0.9',
-        'access-control-request-headers': 'authorization,content-type',
-        'access-control-request-method': 'POST',
-        origin: 'https://pizza.plantrapp.click',
-        priority: 'u=1, i',
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'same-site',
-      },
-    })
-    sleep(3.4)
+    vars['token2'] = jsonpath.query(response.json(), '$.jwt')[0]
 
-    // Verify pizza
+    sleep(2.9)
+
+    // Verify Order
     response = http.post(
       'https://pizza-factory.cs329.click/api/order/verify',
-      `{"jwt":"${vars['pizzajwt']}"}`,
+      `{"jwt":"${vars['token2']}"}`,
       {
         headers: {
           accept: '*/*',
@@ -261,30 +186,15 @@ export function scenario_1() {
           'content-type': 'application/json',
           origin: 'https://pizza.plantrapp.click',
           priority: 'u=1, i',
-          'sec-ch-ua': '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+          'sec-ch-ua': '"Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"',
           'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Linux"',
+          'sec-ch-ua-platform': '"macOS"',
           'sec-fetch-dest': 'empty',
           'sec-fetch-mode': 'cors',
           'sec-fetch-site': 'cross-site',
-          'sec-fetch-storage-access': 'active',
+          'sec-fetch-storage-access': 'none',
         },
       }
     )
-
-    response = http.options('https://pizza-factory.cs329.click/api/order/verify', null, {
-      headers: {
-        accept: '*/*',
-        'accept-encoding': 'gzip, deflate, br, zstd',
-        'accept-language': 'en-US,en;q=0.9',
-        'access-control-request-headers': 'authorization,content-type',
-        'access-control-request-method': 'POST',
-        origin: 'https://pizza.plantrapp.click',
-        priority: 'u=1, i',
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'cross-site',
-      },
-    })
   })
 }
